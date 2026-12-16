@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Namazee</string>
+    <string name="app_tagline">Islamic App</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_calls">Calls</string>
+
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_jummah">Jummah</string>
+
+    <!-- Setup -->
+    <string name="setup_title">Set up Namazee</string>
+    <string name="setup_intro">Namazee silences your phone during Jamaat and restores your sound afterwards. No account is needed.</string>
+    <string name="setup_location">Location</string>
+    <string name="setup_country">Country</string>
+    <string name="setup_district">District</string>
+    <string name="setup_schedule">Schedule</string>
+    <string name="setup_central">Central schedule (managed by Namazee)</string>
+    <string name="setup_custom">My custom schedule</string>
+    <string name="setup_permissions">Permissions</string>
+    <string name="setup_loading">Loading locations…</string>
+    <string name="setup_load_failed">Could not load locations. Check your internet connection, or choose a custom schedule.</string>
+    <string name="setup_need_location">Please choose a country and district, or use a custom schedule.</string>
+    <string name="setup_need_dnd">Do Not Disturb access is required to silence your phone.</string>
+    <string name="setup_sync_failed">Central schedule could not be downloaded. Connect to the internet and try again, or choose a custom schedule.</string>
+    <string name="setup_activate">Activate Namazee</string>
+    <string name="perm_dnd">Do Not Disturb access</string>
+    <string name="perm_dnd_desc">Required to silence the phone</string>
+    <string name="perm_alarm">Exact alarms</string>
+    <string name="perm_alarm_desc">Required for on-time silent / restore</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="perm_notif_desc">For the missed-call summary</string>
+    <string name="perm_listener">Notification access (optional)</string>
+    <string name="perm_listener_desc">Lets Namazee notice missed calls</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_missing">Not granted</string>
+    <string name="grant">Grant</string>
+
+    <!-- Home -->
+    <string name="home_automation">Auto silent mode</string>
+    <string name="home_next_jamaat">Next Jamaat</string>
+    <string name="home_silent_now">Silent now</string>
+    <string name="home_starts_in">Silent starts in</string>
+    <string name="home_ends_in">Sound returns in</string>
+    <string name="home_times">Silent %1$s  •  Restore %2$s</string>
+    <string name="home_none">No upcoming Jamaat</string>
+    <string name="home_off">Automation is off</string>
+    <string name="home_edit_schedule">Edit Prayer Schedule</string>
+    <string name="home_location_none">Custom schedule</string>
+    <string name="warn_dnd">Do Not Disturb access is missing. Namazee cannot silence your phone. Tap to fix.</string>
+    <string name="warn_alarm">Exact alarm access is missing. Silent times may be late. Tap to fix.</string>
+    <string name="warn_schedule">No valid schedule found for today. Sync the schedule or use a custom schedule.</string>
+    <string name="warn_notif">Notifications are blocked. You will not see the missed-call summary.</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">Prayer settings</string>
+    <string name="schedule_use_jummah">Use Jummah instead of Dhuhr on Friday</string>
+    <string name="schedule_silent_from">Silent from</string>
+    <string name="schedule_jamaat">Jamaat</string>
+    <string name="schedule_restore">Restore from</string>
+    <string name="schedule_central_hint">Times come from the central schedule. Switch to My Custom Schedule to edit them.</string>
+    <string name="schedule_custom_hint">Tap a time to change it. Times are saved on this device.</string>
+    <string name="schedule_period">Silent for %1$d minutes (%2$s – %3$s)</string>
+    <string name="schedule_invalid">Times must be in order: silent start, Jamaat, then restore.</string>
+    <string name="schedule_none">No schedule available. Sync or choose a custom schedule.</string>
+    <string name="schedule_illustrative">Default custom times are illustrative only. Please set your local mosque\'s Jamaat times.</string>
+
+    <!-- Calls -->
+    <string name="calls_title">Missed calls</string>
+    <string name="calls_empty">No missed calls detected during Jamaat.</string>
+    <string name="calls_clear">Clear history</string>
+    <string name="calls_listener_off">Missed-call detection needs notification access. Detection depends on your device and may be incomplete.</string>
+    <string name="calls_enable">Enable access</string>
+    <string name="calls_meta">%1$s  •  during %2$s</string>
+    <string name="calls_unknown">Unknown caller</string>
+    <plurals name="missed_summary">
+        <item quantity="one">You have %1$d missed call during %2$s Jamaat.</item>
+        <item quantity="other">You have %1$d missed calls during %2$s Jamaat.</item>
+    </plurals>
+    <string name="missed_summary_title">Namazee</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="pref_cat_automation">Automation</string>
+    <string name="pref_auto_silent">Auto silent mode</string>
+    <string name="pref_auto_silent_sum">Master switch for all prayers</string>
+    <string name="pref_location">Location</string>
+    <string name="pref_schedule_mode">Schedule mode</string>
+    <string name="pref_during">During Jamaat</string>
+    <string name="pref_after">After Jamaat</string>
+    <string name="pref_missed">Missed-call reminder</string>
+    <string name="pref_missed_sum">Show a summary after Jamaat</string>
+    <string name="pref_cat_app">App</string>
+    <string name="pref_language">Language</string>
+    <string name="pref_theme">Theme</string>
+    <string name="pref_time_format">Time format</string>
+    <string name="pref_cat_tools">Tools</string>
+    <string name="pref_sync">Sync schedule now</string>
+    <string name="pref_permissions">Permissions</string>
+    <string name="pref_permissions_sum">Manage permissions</string>
+    <string name="pref_test">Test silent mode</string>
+    <string name="pref_test_sum">Silences for one minute, then restores</string>
+    <string name="pref_about">About &amp; Help</string>
+    <string name="sync_ok">Schedule updated</string>
+    <string name="sync_fail">Sync failed. Your saved schedule is unchanged.</string>
+    <string name="syncing">Syncing…</string>
+    <string name="test_started">Test started. Sound will be restored in about one minute.</string>
+    <string name="test_need_dnd">Grant Do Not Disturb access first.</string>
+    <string name="mode_central">Central</string>
+    <string name="mode_custom">Custom</string>
+    <string name="during_silent">Silent</string>
+    <string name="during_vibrate">Vibrate</string>
+    <string name="during_dnd">Do Not Disturb</string>
+    <string name="after_previous">Previous profile (recommended)</string>
+    <string name="after_loud">Loud</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="time_12">12-hour</string>
+    <string name="time_24">24-hour</string>
+    <string name="lang_en">English</string>
+    <string name="lang_bn">বাংলা (Bangla)</string>
+    <string-array name="schedule_mode_entries"><item>@string/mode_central</item><item>@string/mode_custom</item></string-array>
+    <string-array name="schedule_mode_values"><item>CENTRAL</item><item>CUSTOM</item></string-array>
+    <string-array name="during_entries"><item>@string/during_silent</item><item>@string/during_vibrate</item><item>@string/during_dnd</item></string-array>
+    <string-array name="during_values"><item>silent</item><item>vibrate</item><item>dnd</item></string-array>
+    <string-array name="after_entries"><item>@string/after_previous</item><item>@string/after_loud</item></string-array>
+    <string-array name="after_values"><item>previous</item><item>loud</item></string-array>
+    <string-array name="theme_entries"><item>@string/theme_system</item><item>@string/theme_light</item><item>@string/theme_dark</item></string-array>
+    <string-array name="theme_values"><item>system</item><item>light</item><item>dark</item></string-array>
+    <string-array name="time_entries"><item>@string/time_12</item><item>@string/time_24</item></string-array>
+    <string-array name="time_values"><item>12</item><item>24</item></string-array>
+    <string-array name="language_entries"><item>@string/lang_en</item><item>@string/lang_bn</item></string-array>
+    <string-array name="language_values"><item>en</item><item>bn</item></string-array>
+
+    <!-- About -->
+    <string name="about_title">About &amp; Help</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_desc">Namazee is a lightweight utility that silences your phone during Jamaat and restores your sound afterwards. Schedules are stored on your device, so it keeps working offline. No account, no location tracking.</string>
+    <string name="about_perm_title">Permissions explained</string>
+    <string name="about_perm_body">• Do Not Disturb access: lets Namazee change your sound profile.\n• Exact alarms: starts and ends silent mode on time.\n• Notifications: shows the missed-call summary.\n• Notification access (optional): lets Namazee notice missed-call notifications. Call information stays on your device.</string>
+    <string name="about_trouble_title">Troubleshooting</string>
+    <string name="about_trouble_body">• Use "Test silent mode" in Settings to check that everything works.\n• Some phones (Xiaomi, Oppo, Vivo, Realme, Samsung) stop background apps. Allow Namazee to auto-start and set battery usage to "No restrictions".\n• Do not force-stop the app. A powered-off phone cannot be silenced.\n• If you change the phone\'s sound manually during Jamaat, Namazee will not override it afterwards.</string>
+    <string name="about_battery_help">Open battery optimisation help</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_support">Contact support</string>
+    <string name="about_ad_note">Advertisement</string>
+    <string name="notif_channel_summary">Missed-call summary</string>
+    <string name="notif_channel_warning">Problems</string>
+    <string name="notif_warning_dnd">Namazee could not silence your phone. Please grant Do Not Disturb access.</string>
+    <string name="notif_session_ongoing">Silent mode active during %1$s Jamaat</string>
+</resources>

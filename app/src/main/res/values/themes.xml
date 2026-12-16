@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Namazee" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/nz_green</item>
+        <item name="colorOnPrimary">@color/nz_surface</item>
+        <item name="colorSecondary">@color/nz_gold</item>
+        <item name="android:colorBackground">@color/nz_bg</item>
+        <item name="colorSurface">@color/nz_surface</item>
+        <item name="colorOnSurface">@color/nz_on_surface</item>
+        <item name="android:statusBarColor">@color/nz_bg</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+    </style>
+    <style name="Theme.Namazee.Splash" parent="Theme.Namazee">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Nz.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/nz_surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+    <style name="Nz.Section" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textColor">@color/nz_green</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+</resources>

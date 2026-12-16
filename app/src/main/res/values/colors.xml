@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nz_green">#05563A</color>
+    <color name="nz_green_light">#0B7A55</color>
+    <color name="nz_gold">#D4A017</color>
+    <color name="nz_bg">#F6F8F5</color>
+    <color name="nz_surface">#FFFFFF</color>
+    <color name="nz_on_surface">#1B2420</color>
+    <color name="nz_warn_bg">#FFF4D6</color>
+    <color name="nz_warn_text">#6B4E00</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>
