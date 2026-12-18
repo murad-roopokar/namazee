@@ -8,6 +8,7 @@ import com.namazee.app.data.remote.CountryDto
 import com.namazee.app.data.remote.DistrictDto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.cancellation.CancellationException
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -21,32 +22,42 @@ class Repo(private val ctx: Context) {
 
     /** Download and validate the central schedule. On any problem the existing cache is left untouched. */
     suspend fun syncCentral(): Result<Unit> = withContext(Dispatchers.IO) {
-        runCatching {
-            require(prefs.countryId > 0) { "No location selected" }
-            val resp = Api.service.schedules(prefs.countryId, prefs.districtId.takeIf { it > 0 })
-            check(resp.status != false) { "Server returned an error" }
-            val items = mutableListOf<ScheduleItem>()
-            for (s in resp.schedules.orEmpty()) {
-                val start = s.startDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: continue
-                val end = s.endDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: continue
-                if (end.isBefore(start)) continue
-                val tz = s.timezone.orEmpty().takeIf { runCatching { ZoneId.of(it) }.isSuccess }.orEmpty()
-                for (p in s.prayers.orEmpty()) {
-                    val prayer = Prayer.fromApi(p.name) ?: continue
-                    val j = parseTime(p.jamaatTime) ?: continue
-                    val a = parseTime(p.silentStart) ?: continue
-                    val b = parseTime(p.silentEnd) ?: continue
-                    items += ScheduleItem(
-                        "CENTRAL", if (s.level == "district") "district" else "country",
-                        start.toString(), end.toString(), prayer.apiName, j, a, b, p.isActive != false, tz
-                    )
-                }
-            }
-            check(items.isNotEmpty()) { "Server schedule empty or invalid" }
-            db.schedule().replaceSource("CENTRAL", items)
-            prefs.lastSync = System.currentTimeMillis()
-            runCatching { syncSettings() }
+        try {
+            doSyncCentral()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
         }
+    }
+
+    private suspend fun doSyncCentral() {
+        require(prefs.countryId > 0) { "No location selected" }
+        val resp = Api.service.schedules(prefs.countryId, prefs.districtId.takeIf { it > 0 })
+        check(resp.status != false) { "Server returned an error" }
+        val items = mutableListOf<ScheduleItem>()
+        for (s in resp.schedules.orEmpty()) {
+            val start = s.startDate?.let { d -> runCatching { LocalDate.parse(d) }.getOrNull() } ?: continue
+            val end = s.endDate?.let { d -> runCatching { LocalDate.parse(d) }.getOrNull() } ?: continue
+            if (end.isBefore(start)) continue
+            val tzRaw = s.timezone.orEmpty()
+            val tz = if (tzRaw.isNotEmpty() && runCatching { ZoneId.of(tzRaw) }.isSuccess) tzRaw else ""
+            for (p in s.prayers.orEmpty()) {
+                val prayer = Prayer.fromApi(p.name) ?: continue
+                val j = parseTime(p.jamaatTime) ?: continue
+                val a = parseTime(p.silentStart) ?: continue
+                val b = parseTime(p.silentEnd) ?: continue
+                items += ScheduleItem(
+                    "CENTRAL", if (s.level == "district") "district" else "country",
+                    start.toString(), end.toString(), prayer.apiName, j, a, b, p.isActive != false, tz
+                )
+            }
+        }
+        check(items.isNotEmpty()) { "Server schedule empty or invalid" }
+        db.schedule().replaceSource("CENTRAL", items)
+        prefs.lastSync = System.currentTimeMillis()
+        try { syncSettings() } catch (e: Exception) { /* ads/support settings are optional */ }
     }
 
     suspend fun syncSettings() {
