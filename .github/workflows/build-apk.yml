@@ -13,9 +13,14 @@ jobs:
       - uses: android-actions/setup-android@v4
       - uses: gradle/actions/setup-gradle@v5
       - name: Build
-        working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: |
+          # Find the Android project wherever it was uploaded (repo root or inside a subfolder)
+          G=$(find . -name gradlew -not -path '*/build/*' | head -1)
+          if [ -z "$G" ]; then echo "gradlew not found - upload the whole android folder"; exit 1; fi
+          cd "$(dirname "$G")"
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: namazee-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: "**/app/build/outputs/apk/debug/*.apk"
